@@ -13,7 +13,6 @@ StopFuckingAskingForThisTypeOfMod* StopFuckingAskingForThisTypeOfMod::create() {
 }
 
 CCNode* StopFuckingAskingForThisTypeOfMod::createRow(const SpecialRewardItem type) {
-	const auto underlyingType = fmt::underlying(type);
 	CCNode* row = CCNode::create();
 	row->setContentSize({167.5f, 30.f});
 	row->setAnchorPoint({0.f, .5f});
@@ -25,20 +24,25 @@ CCNode* StopFuckingAskingForThisTypeOfMod::createRow(const SpecialRewardItem typ
 	containerNode->addChildAtPosition(theDamnSprite, Anchor::Center);
 	containerNode->setLayout(RowLayout::create()->setDefaultScaleLimits(.75f, .75f));
 
-	containerNode->setID(geode::utils::string::toLower(fmt::format("{}-sprite-container-node"_spr, underlyingType)));
-	theDamnSprite->setID(geode::utils::string::toLower(fmt::format("{}-sprite"_spr, underlyingType)));
+	containerNode->setID(geode::utils::string::toLower(fmt::format("{}-sprite-container-node"_spr, enumToDisplayName(type))));
+	theDamnSprite->setID(geode::utils::string::toLower(fmt::format("{}-sprite"_spr, enumToDisplayName(type))));
 
 	geode::TextInput* textInput = geode::TextInput::create(167.5f / 2.f, "Amount");
 	textInput->setCommonFilter(geode::CommonFilter::Uint);
 	textInput->setMaxCharCount(0);
-	textInput->setID(geode::utils::string::toLower(fmt::format("{}-input-node"_spr, underlyingType)));
+	textInput->setID(geode::utils::string::toLower(fmt::format("{}-input-node"_spr, enumToDisplayName(type))));
 	this->m_enumToInputNode[type] = textInput;
+
+	if (GJRewardItem::isShardType(type) && GameStatsManager::get()->getStat(enumToGSMKey(type)) > 99) {
+		textInput->setEnabled(false);
+		textInput->setPlaceholder("N/A");
+	}
 
 	row->addChild(containerNode);
 	row->addChild(textInput);
 
 	row->setLayout(RowLayout::create()->setGap(5.f)->setAxisAlignment(AxisAlignment::Center)->setAutoScale(true));
-	row->setID(geode::utils::string::toLower(fmt::format("{}-row"_spr, underlyingType)));
+	row->setID(geode::utils::string::toLower(fmt::format("{}-row"_spr, enumToDisplayName(type))));
 
 	return row;
 }
@@ -60,6 +64,7 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 		geode::TextInput* inputNode = entry.second;
 		if (!inputNode || static_cast<int>(rewardItemType) == 9) continue;
 
+		inputNode->defocus();
 		int rewardAmount = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
 		inputNode->setString("");
 
@@ -68,6 +73,8 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 		if (GJRewardItem::isShardType(rewardItemType)) {
 			const int originalShardAmt = gsm->getStat(enumToGSMKey(rewardItemType));
 			if (rewardAmount + originalShardAmt > 99) {
+				inputNode->setEnabled(false);
+				inputNode->setPlaceholder("N/A");
 				if (100 - originalShardAmt < 1) continue;
 				rewardAmount = 100 - originalShardAmt;
 			}
@@ -150,7 +157,7 @@ bool StopFuckingAskingForThisTypeOfMod::setup() {
 	CCLabelBMFont* warning = CCLabelBMFont::create("FOR BEST RESULTS: You should probably use this with as few mods as possible.", "chatFont.fnt");
 	warning->setID("warning-label"_spr);
 	warning->limitLabelWidth(400.f, 1.f, .0001f);
-	m_mainLayer->addChildAtPosition(warning, Anchor::Bottom, {0, 32.5f});
+	m_mainLayer->addChildAtPosition(warning, Anchor::Bottom, {0, 48.5f});
 
 	this->setID("StopFuckingAskingForThisTypeOfMod"_spr);
 	this->m_mainLayer->setID("main-layer"_spr);

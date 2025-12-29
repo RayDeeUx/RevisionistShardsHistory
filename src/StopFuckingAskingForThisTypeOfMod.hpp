@@ -45,6 +45,23 @@ constexpr std::array<std::pair<SpecialRewardItem, const char*>, 14> enumToGSMKey
 	{SpecialRewardItem::GoldKey,		"43"}
 }};
 
+constexpr std::array<std::pair<SpecialRewardItem, std::string_view>, 14> enumToDisplayNames{{
+	{SpecialRewardItem::Diamonds,		"diamonds"},
+	{SpecialRewardItem::Orbs,			"orbs"},
+	{SpecialRewardItem::FireShard,		"fire-shard"},
+	{SpecialRewardItem::IceShard,		"ice-shard"},
+	{SpecialRewardItem::PoisonShard,	"poison-shard"},
+	{SpecialRewardItem::ShadowShard,	"shadow-shard"},
+	{SpecialRewardItem::LavaShard,		"lava-shard"},
+	{SpecialRewardItem::BonusKey,		"bonus-key"},
+	{SpecialRewardItem::EarthShard,		"earth-shard"},
+	{SpecialRewardItem::BloodShard,		"blood-shard"},
+	{SpecialRewardItem::MetalShard,		"metal-shard"},
+	{SpecialRewardItem::LightShard,		"light-shard"},
+	{SpecialRewardItem::SoulShard,		"soul-shard"},
+	{SpecialRewardItem::GoldKey,		"gold-key"}
+}};
+
 constexpr std::array<std::pair<SpecialRewardItem, const char*>, 14> enumToSpriteFrameName{{
 	{SpecialRewardItem::Diamonds,		"GJ_bigDiamond_001.png"},
 	{SpecialRewardItem::Orbs,			"currencyOrbIcon_001.png"},
@@ -93,6 +110,13 @@ constexpr const char* enumToSprite(const SpecialRewardItem s) {
 constexpr std::string_view enumToString(const SpecialRewardItem v) {
 	for (const auto&[first, second] : settingsToShards) {
 		if (second == v) return first;
+	}
+	return {};
+}
+
+constexpr std::string_view enumToDisplayName(const SpecialRewardItem v) {
+	for (const auto&[first, second] : enumToDisplayNames) {
+		if (first == v) return second;
 	}
 	return {};
 }
