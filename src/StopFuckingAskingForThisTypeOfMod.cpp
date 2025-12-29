@@ -54,16 +54,26 @@ CCNode* StopFuckingAskingForThisTypeOfMod::createColumn() {
 void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	if (!sender || sender->getTag() != 12292025 || this->m_enumToInputNode.empty()) return log::info("bruh moment");
 	CCArray* tempArray = CCArray::create();
+	GameStatsManager* gsm = GameStatsManager::get();
 	for (const auto& entry : this->m_enumToInputNode) {
 		const SpecialRewardItem rewardItemType = entry.first;
 		geode::TextInput* inputNode = entry.second;
 		if (!inputNode || static_cast<int>(rewardItemType) == 9) continue;
 
-		const int rewardAmount = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
-		if (rewardAmount < 1) continue;
-		tempArray->addObject(GJRewardObject::create(rewardItemType, rewardAmount, 0));
-
+		int rewardAmount = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
 		inputNode->setString("");
+
+		if (rewardAmount < 1) continue;
+
+		if (GJRewardItem::isShardType(rewardItemType)) {
+			const int originalShardAmt = gsm->getStat(enumToGSMKey(rewardItemType));
+			if (rewardAmount + originalShardAmt > 99) {
+				if (100 - originalShardAmt < 1) continue;
+				rewardAmount = 100 - originalShardAmt;
+			}
+		}
+
+		tempArray->addObject(GJRewardObject::create(rewardItemType, rewardAmount, 0));
 	}
 
 	if (tempArray->count() < 1) {
@@ -72,13 +82,12 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 		return temp->show();
 	}
 
-	GameStatsManager* gsm = GameStatsManager::get();
 	const int accountID = GJAccountManager::get()->m_accountID;
 	const auto timeSinceEpoch = std::chrono::system_clock::now().time_since_epoch();
 	const auto millisecondsSinceEpoch = std::chrono::duration_cast<std::chrono::milliseconds>(timeSinceEpoch).count();
 
 	GJRewardItem* reward = GJRewardItem::createWithObjects(GJRewardType::Large, tempArray);
-	reward->m_chestID = static_cast<int>(millisecondsSinceEpoch);
+	reward->m_chestID = static_cast<int>(millisecondsSinceEpoch % 12292025);
 	const std::string& chestKey = fmt::format("{}-is-a-cheater-{}"_spr, accountID, millisecondsSinceEpoch);
 
 	reward->setTag(12292025);
@@ -88,7 +97,10 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	StopFuckingAskingForThisTypeOfMod::onClose(nullptr);
 
 	RewardUnlockLayer* rul = RewardUnlockLayer::create(static_cast<int>(GJRewardType::Large), nullptr);
+	rul->m_noElasticity = true;
+	rul->show();
 	rul->showCollectReward(reward);
+	rul->showCloseButton();
 }
 
 
