@@ -147,6 +147,11 @@ bool StopFuckingAskingForThisTypeOfMod::setup() {
 	buttonContainer->setID("two-button-container"_spr);
 	m_mainLayer->addChildAtPosition(buttonContainer, Anchor::Bottom, {0, 25.f});
 
+	CCLabelBMFont* warning = CCLabelBMFont::create("FOR BEST RESULTS: You should probably use this with as few mods as possible.", "chatFont.fnt");
+	warning->setID("warning-label"_spr);
+	warning->limitLabelWidth(400.f, 1.f, .0001f);
+	m_mainLayer->addChildAtPosition(warning, Anchor::Bottom, {0, 32.5f});
+
 	this->setID("StopFuckingAskingForThisTypeOfMod"_spr);
 	this->m_mainLayer->setID("main-layer"_spr);
 	this->m_buttonMenu->setID("button-menu"_spr);
