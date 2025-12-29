@@ -7,8 +7,8 @@
 		"android": "2.2074"
 	},
 	"id": "raydeeux.revisionistshardshistory",
-	"name": "RevisionistShardsHistory",
-	"version": "v0.0.1-alpha.1",
+	"name": "RevisionistRewardsHistory",
+	"version": "v0.0.1-alpha.2",
 	"developers": ["RayDeeUx", "TheSillyDoggo"],
 	"description": "Because some people are too stubborn to use icon unlock hacks.",
 	"repository": "https://github.com/RayDeeUx/RevisionistShardsHistory",
@@ -18,6 +18,10 @@
 			"description": "Toggles the mod.",
 			"type": "bool",
 			"default": true
+		},
+		"hijack-chest-rewards-header": {
+			"name": "Hijacking Chest Rewards",
+			"type": "title"
 		},
 		"shardToUse": {
 			"name": "Shard To Replace With Instead",

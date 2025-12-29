@@ -1,73 +1,33 @@
 #include <Geode/modify/GameStatsManager.hpp>
+#include <Geode/modify/RewardsPage.hpp>
+#include "StopFuckingAskingForThisTypeOfMod.hpp"
 
 using namespace geode::prelude;
 
-constexpr std::array<std::pair<std::string_view, SpecialRewardItem>, 10> settingsToShards{{
-	{"Fire",	SpecialRewardItem::FireShard},
-	{"Ice",		SpecialRewardItem::IceShard},
-	{"Poison",	SpecialRewardItem::PoisonShard},
-	{"Shadow",	SpecialRewardItem::ShadowShard},
-	{"Lava",	SpecialRewardItem::LavaShard},
-	{"Earth",	SpecialRewardItem::EarthShard},
-	{"Blood",	SpecialRewardItem::BloodShard},
-	{"Metal",	SpecialRewardItem::MetalShard},
-	{"Light",	SpecialRewardItem::LightShard},
-	{"Soul",	SpecialRewardItem::SoulShard}
-}};
+class $modify(MyRewardsPage, RewardsPage) {
+	bool init() {
+		if (!RewardsPage::init()) return false;
+		if (!m_buttonMenu) return true;
+		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
 
-constexpr std::array<std::pair<std::string_view, const char*>, 10> settingsToGSMKeys{{
-	{"Fire",	"16"},
-	{"Ice",		"17"},
-	{"Poison",	"18"},
-	{"Shadow",	"19"},
-	{"Lava",	"20"},
-	{"Earth",	"23"},
-	{"Blood",	"24"},
-	{"Metal",	"25"},
-	{"Light",	"26"},
-	{"Soul",	"27"}
-}};
+		CCSprite* edit = CCSprite::createWithSpriteFrameName("GJ_editModeBtn_001.png");
+		edit->setScale(.8f);
+		CCMenuItemSpriteExtra* button = CCMenuItemSpriteExtra::create(edit, this, menu_selector(MyRewardsPage::onPeopleReallyNeedToStopBeggingForThisFuckingShitJustPlayTheFuckingGameNormallyJesusFuckingChrist));
+		button->setID("people-really-need-to-stop-begging-for-this-type-of-mod-jfc-just-play-the-f-ing-game-normally-g-d-d-m"_spr);
+		button->setTag(12292025);
+		button->setPosition({-147.f, -87.f});
 
-constexpr std::array<std::pair<SpecialRewardItem, const char*>, 10> enumToGSMKeys{{
-	{SpecialRewardItem::FireShard,		"16"},
-	{SpecialRewardItem::IceShard,		"17"},
-	{SpecialRewardItem::PoisonShard,	"18"},
-	{SpecialRewardItem::ShadowShard,	"19"},
-	{SpecialRewardItem::LavaShard,		"20"},
-	{SpecialRewardItem::EarthShard,		"23"},
-	{SpecialRewardItem::BloodShard,		"24"},
-	{SpecialRewardItem::MetalShard,		"25"},
-	{SpecialRewardItem::LightShard,		"26"},
-	{SpecialRewardItem::SoulShard,		"27"}
-}};
+		if (Loader::get()->isModLoaded("cvolton.betterinfo")) button->setPositionY(button->getPositionY() + button->getContentHeight() + 2.5f);
 
-constexpr SpecialRewardItem stringToEnum(const std::string_view s) {
-	for (auto const &p : settingsToShards) {
-		if (p.first == s) return p.second;
+		m_buttonMenu->addChild(button);
+
+		return true;
 	}
-	return SpecialRewardItem::FireShard;
-}
-
-constexpr const char* stringToConstChar(const std::string_view s) {
-	for (auto const &p : settingsToGSMKeys) {
-		if (p.first == s) return p.second;
+	void onPeopleReallyNeedToStopBeggingForThisFuckingShitJustPlayTheFuckingGameNormallyJesusFuckingChrist(CCObject* sender) {
+		if (!sender || sender->getTag() != 12292025) return;
+		StopFuckingAskingForThisTypeOfMod::create()->show();
 	}
-	return "16";
-}
-
-constexpr const char* enumToConstChar(const SpecialRewardItem s) {
-	for (auto const &p : enumToGSMKeys) {
-		if (p.first == s) return p.second;
-	}
-	return "16";
-}
-
-constexpr std::string_view enumToString(const SpecialRewardItem v) {
-	for (auto const &p : settingsToShards) {
-		if (p.second == v) return p.first;
-	}
-	return {};
-}
+};
 
 class $modify(MyGameStatsManager, GameStatsManager) {
 	void registerRewardsFromItem(GJRewardItem* item) {

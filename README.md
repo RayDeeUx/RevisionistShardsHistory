@@ -1,4 +1,4 @@
-# RevisionistShardsHistory
+# RevisionistRewardsHistory
 Because some people are too stubborn to use icon hacks.
 
 Featuring function hooks researched by TheSillyDoggo.
