@@ -73,7 +73,7 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 			}
 		}
 
-		tempArray->addObject(GJRewardObject::create(rewardItemType, rewardAmount, 0));
+		tempArray->addObject(GJRewardObject::create(rewardItemType, rewardAmount, 12292025));
 	}
 
 	if (tempArray->count() < 1) {
@@ -88,10 +88,10 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 
 	GJRewardItem* reward = GJRewardItem::createWithObjects(GJRewardType::Large, tempArray);
 	reward->m_chestID = static_cast<int>(millisecondsSinceEpoch % 12292025);
-	const std::string& chestKey = fmt::format("{}-is-a-cheater-{}"_spr, accountID, millisecondsSinceEpoch);
+	const std::string& chestKey = fmt::format("{}_is_a_cheater_{}_{}_{}", accountID, millisecondsSinceEpoch, reward->m_chestID, Mod::get()->getID());
 
 	reward->setTag(12292025);
-	gsm->m_miscChests->setObject(reward, chestKey);
+	gsm->m_dailyChests->setObject(reward, chestKey);
 	gsm->registerRewardsFromItem(reward);
 
 	StopFuckingAskingForThisTypeOfMod::onClose(nullptr);
