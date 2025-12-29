@@ -78,5 +78,25 @@ bool StopFuckingAskingForThisTypeOfMod::setup() {
 
 	m_mainLayer->addChildAtPosition(container, Anchor::Center);
 
+	CCMenu* buttonContainer = CCMenu::create();
+	buttonContainer->setContentSize({167.5f, 30.f});
+	buttonContainer->setAnchorPoint({.5f, .5f});
+
+	CCMenuItemSpriteExtra* cancel = CCMenuItemSpriteExtra::create(ButtonSprite::create("Cancel"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onClose));
+	cancel->setID("cancel-button"_spr);
+	buttonContainer->addChild(cancel);
+	CCMenuItemSpriteExtra* create = CCMenuItemSpriteExtra::create(ButtonSprite::create("Create"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onClose));
+	create->setID("create-button"_spr);
+	buttonContainer->addChild(create);
+
+	buttonContainer->setLayout(RowLayout::create()->setGap(5.f)->setAxisAlignment(AxisAlignment::Center)->setAutoScale(true));
+	buttonContainer->setID("two-button-container"_spr);
+	m_mainLayer->addChildAtPosition(buttonContainer, Anchor::Bottom, {0, 25.f});
+
+	this->setID("StopFuckingAskingForThisTypeOfMod"_spr);
+	this->m_mainLayer->setID("main-layer"_spr);
+	this->m_buttonMenu->setID("button-menu"_spr);
+	this->m_closeBtn->setID("close-button"_spr);
+
 	return true;
 }
