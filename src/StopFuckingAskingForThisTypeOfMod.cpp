@@ -77,7 +77,7 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	}
 
 	if (tempArray->count() < 1) {
-		MDPopup* temp = MDPopup::create("HEY! If you're going to cheese your stats, do it now!", "# ***__I ain't got all day!__***", "I Understand");
+		MDPopup* temp = MDPopup::create("HEY! If you're going to cheese your stats, do it now!", "# <c-ff0000>***__I ain't got all day!__***</c>", "I Understand");
 		temp->m_noElasticity = true;
 		return temp->show();
 	}
