@@ -31,7 +31,7 @@ class $modify(MyRewardsPage, RewardsPage) {
 
 class $modify(MyGameStatsManager, GameStatsManager) {
 	void registerRewardsFromItem(GJRewardItem* item) {
-		if (!Mod::get()->getSettingValue<bool>("enabled")) return GameStatsManager::registerRewardsFromItem(item);
+		if (!Mod::get()->getSettingValue<bool>("enabled") || item->getTag() == 12292025) return GameStatsManager::registerRewardsFromItem(item);
 		for (GJRewardObject* obj : CCArrayExt<GJRewardObject*>(item->m_rewardObjects)) {
 			if (!obj->isSpecialType() && static_cast<int>(obj->m_specialRewardItem) != 7 && static_cast<int>(obj->m_specialRewardItem) != 8) continue;
 			if (!Mod::get()->getSettingValue<bool>("overrideDiamondsAndOrbs")) continue;

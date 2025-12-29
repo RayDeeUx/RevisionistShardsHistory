@@ -23,7 +23,7 @@ CCNode* StopFuckingAskingForThisTypeOfMod::createRow(const SpecialRewardItem typ
 	containerNode->setContentSize({30.f, 30.f});
 	containerNode->setAnchorPoint({.5f, .5f});
 	containerNode->addChildAtPosition(theDamnSprite, Anchor::Center);
-	containerNode->setLayout(RowLayout::create()->setDefaultScaleLimits(.0001, .75f));
+	containerNode->setLayout(RowLayout::create()->setDefaultScaleLimits(.75f, .75f));
 
 	containerNode->setID(geode::utils::string::toLower(fmt::format("{}-sprite-container-node"_spr, underlyingType)));
 	theDamnSprite->setID(geode::utils::string::toLower(fmt::format("{}-sprite"_spr, underlyingType)));
@@ -50,6 +50,47 @@ CCNode* StopFuckingAskingForThisTypeOfMod::createColumn() {
 	ret->setLayout(ColumnLayout::create()->setGap(5.f)->setAxisAlignment(AxisAlignment::End)->setAutoScale(true)->setAxisReverse(true));
 	return ret;
 }
+
+void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
+	if (!sender || sender->getTag() != 12292025 || this->m_enumToInputNode.empty()) return log::info("bruh moment");
+	CCArray* tempArray = CCArray::create();
+	for (const auto& entry : this->m_enumToInputNode) {
+		const SpecialRewardItem rewardItemType = entry.first;
+		geode::TextInput* inputNode = entry.second;
+		if (!inputNode || static_cast<int>(rewardItemType) == 9) continue;
+
+		const int rewardAmount = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
+		if (rewardAmount < 1) continue;
+		tempArray->addObject(GJRewardObject::create(rewardItemType, rewardAmount, 0));
+
+		inputNode->setString("");
+	}
+
+	if (tempArray->count() < 1) {
+		MDPopup* temp = MDPopup::create("HEY! If you're going to cheese your stats, do it now!", "# ***__I ain't got all day!__***", "I Understand");
+		temp->m_noElasticity = true;
+		return temp->show();
+	}
+
+	GameStatsManager* gsm = GameStatsManager::get();
+	const int accountID = GJAccountManager::get()->m_accountID;
+	const auto timeSinceEpoch = std::chrono::system_clock::now().time_since_epoch();
+	const auto millisecondsSinceEpoch = std::chrono::duration_cast<std::chrono::milliseconds>(timeSinceEpoch).count();
+
+	GJRewardItem* reward = GJRewardItem::createWithObjects(GJRewardType::Large, tempArray);
+	reward->m_chestID = static_cast<int>(millisecondsSinceEpoch);
+	const std::string& chestKey = fmt::format("{}-is-a-cheater-{}"_spr, accountID, millisecondsSinceEpoch);
+
+	reward->setTag(12292025);
+	gsm->m_miscChests->setObject(reward, chestKey);
+	gsm->registerRewardsFromItem(reward);
+
+	StopFuckingAskingForThisTypeOfMod::onClose(nullptr);
+
+	RewardUnlockLayer* rul = RewardUnlockLayer::create(static_cast<int>(GJRewardType::Large), nullptr);
+	rul->showCollectReward(reward);
+}
+
 
 bool StopFuckingAskingForThisTypeOfMod::setup() {
 	this->setUserObject("user95401.scrollbar_everywhere/scrollbar", CCBool::create(true)); // fuck off, user95401.
@@ -85,11 +126,12 @@ bool StopFuckingAskingForThisTypeOfMod::setup() {
 	CCMenuItemSpriteExtra* cancel = CCMenuItemSpriteExtra::create(ButtonSprite::create("Cancel"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onClose));
 	cancel->setID("cancel-button"_spr);
 	buttonContainer->addChild(cancel);
-	CCMenuItemSpriteExtra* create = CCMenuItemSpriteExtra::create(ButtonSprite::create("Create"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onClose));
+	CCMenuItemSpriteExtra* create = CCMenuItemSpriteExtra::create(ButtonSprite::create("Create"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onCreate));
 	create->setID("create-button"_spr);
+	create->setTag(12292025);
 	buttonContainer->addChild(create);
 
-	buttonContainer->setLayout(RowLayout::create()->setGap(5.f)->setAxisAlignment(AxisAlignment::Center)->setAutoScale(true));
+	buttonContainer->setLayout(RowLayout::create()->setGap(15.f)->setAxisAlignment(AxisAlignment::Center)->setAutoScale(true));
 	buttonContainer->setID("two-button-container"_spr);
 	m_mainLayer->addChildAtPosition(buttonContainer, Anchor::Bottom, {0, 25.f});
 

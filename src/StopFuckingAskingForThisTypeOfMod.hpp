@@ -125,4 +125,5 @@ protected:
 public:
 	static StopFuckingAskingForThisTypeOfMod* create();
 	bool setup() override;
+	void onCreate(CCObject*);
 };
