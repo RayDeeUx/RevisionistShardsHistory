@@ -1,3 +1,3 @@
 # RevisionistShardsHistory Changelog
-## v1.0.0
+## v0.0.1-alpha.3
 - Initial release (on GitHub).
