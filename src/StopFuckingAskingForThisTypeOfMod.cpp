@@ -111,7 +111,7 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 }
 
 
-bool StopFuckingAskingForThisTypeOfMod::setup() {
+bool StopFuckingAskingForThisTypeOfMod::init() {
 	if (!geode::Popup::init(420.f, 300.f, "GJ_square02.png")) return false;
 
 	this->setUserObject("user95401.scrollbar_everywhere/scrollbar", CCBool::create(true)); // fuck off, user95401.
