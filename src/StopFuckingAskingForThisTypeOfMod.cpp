@@ -1,9 +1,9 @@
-#include "StopFuckingAskingForThisTypeOfMod.hpp"
+#include "StopAskingForThisTypeOfMod.hpp"
 
 using namespace geode::prelude;
 
-StopFuckingAskingForThisTypeOfMod* StopFuckingAskingForThisTypeOfMod::create() {
-	StopFuckingAskingForThisTypeOfMod* ret = new StopFuckingAskingForThisTypeOfMod();
+StopAskingForThisTypeOfMod* StopAskingForThisTypeOfMod::create() {
+	StopAskingForThisTypeOfMod* ret = new StopAskingForThisTypeOfMod();
 	if (ret->init()) {
 		ret->autorelease();
 		return ret;
@@ -12,7 +12,7 @@ StopFuckingAskingForThisTypeOfMod* StopFuckingAskingForThisTypeOfMod::create() {
 	return nullptr;
 }
 
-CCNode* StopFuckingAskingForThisTypeOfMod::createRow(const SpecialRewardItem type) {
+CCNode* StopAskingForThisTypeOfMod::createRow(const SpecialRewardItem type) {
 	CCNode* row = CCNode::create();
 	row->setContentSize({167.5f, 30.f});
 	row->setAnchorPoint({0.f, .5f});
@@ -47,7 +47,7 @@ CCNode* StopFuckingAskingForThisTypeOfMod::createRow(const SpecialRewardItem typ
 	return row;
 }
 
-CCNode* StopFuckingAskingForThisTypeOfMod::createColumn() {
+CCNode* StopAskingForThisTypeOfMod::createColumn() {
 	CCNode* ret = CCNode::create();
 	ret->setContentSize({167.5f, 270.f});
 	ret->setAnchorPoint({.5f, .0f});
@@ -55,7 +55,7 @@ CCNode* StopFuckingAskingForThisTypeOfMod::createColumn() {
 	return ret;
 }
 
-void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
+void StopAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	if (!sender || sender->getTag() != 12292025 || this->m_enumToInputNode.empty()) return log::info("bruh moment");
 	CCArray* tempArray = CCArray::create();
 	GameStatsManager* gsm = GameStatsManager::get();
@@ -84,7 +84,7 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	}
 
 	if (tempArray->count() < 1) {
-		MDPopup* temp = MDPopup::create("HEY! If you're going to cheese your stats, do it now!", "# <c-ff0000>***__I ain't got all day!__***</c>", "I Understand");
+		MDPopup* temp = MDPopup::create("If you're going to cheese your stats, do it now!", "# <c-ff0000>***__I don't have all day!__***</c>", "I Understand");
 		temp->m_noElasticity = true;
 		return temp->show();
 	}
@@ -101,7 +101,7 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	gsm->m_dailyChests->setObject(reward, chestKey);
 	gsm->registerRewardsFromItem(reward);
 
-	StopFuckingAskingForThisTypeOfMod::onClose(nullptr);
+	StopAskingForThisTypeOfMod::onClose(nullptr);
 
 	RewardUnlockLayer* rul = RewardUnlockLayer::create(static_cast<int>(GJRewardType::Large), nullptr);
 	rul->m_noElasticity = true;
@@ -111,21 +111,21 @@ void StopFuckingAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 }
 
 
-bool StopFuckingAskingForThisTypeOfMod::init() {
+bool StopAskingForThisTypeOfMod::init() {
 	if (!geode::Popup::init(420.f, 300.f, "GJ_square02.png")) return false;
 
 	this->setUserObject("user95401.scrollbar_everywhere/scrollbar", CCBool::create(true)); // fuck off, user95401.
 	this->m_noElasticity = true;
-	this->setTitle("You wanna cheat in this game? SHAME ON YOU! >:(");
+	this->setTitle("Generate Falsified Chest Contents");
 	this->m_title->setID("cheaters-get-banned-popup-title"_spr);
 
-	CCNode* columnOne = StopFuckingAskingForThisTypeOfMod::createColumn();
-	for (const SpecialRewardItem s : columnOneRewards) columnOne->addChild(StopFuckingAskingForThisTypeOfMod::createRow(s));
+	CCNode* columnOne = StopAskingForThisTypeOfMod::createColumn();
+	for (const SpecialRewardItem s : columnOneRewards) columnOne->addChild(StopAskingForThisTypeOfMod::createRow(s));
 	columnOne->updateLayout();
 	columnOne->setID("left-column"_spr);
 
-	CCNode* columnTwo = StopFuckingAskingForThisTypeOfMod::createColumn();
-	for (const SpecialRewardItem s : columnTwoRewards) columnTwo->addChild(StopFuckingAskingForThisTypeOfMod::createRow(s));
+	CCNode* columnTwo = StopAskingForThisTypeOfMod::createColumn();
+	for (const SpecialRewardItem s : columnTwoRewards) columnTwo->addChild(StopAskingForThisTypeOfMod::createRow(s));
 	columnTwo->updateLayout();
 	columnTwo->setID("right-column"_spr);
 
@@ -144,10 +144,10 @@ bool StopFuckingAskingForThisTypeOfMod::init() {
 	buttonContainer->setContentSize({167.5f, 30.f});
 	buttonContainer->setAnchorPoint({.5f, .5f});
 
-	CCMenuItemSpriteExtra* cancel = CCMenuItemSpriteExtra::create(ButtonSprite::create("Cancel"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onClose));
+	CCMenuItemSpriteExtra* cancel = CCMenuItemSpriteExtra::create(ButtonSprite::create("Cancel"), this, menu_selector(StopAskingForThisTypeOfMod::onClose));
 	cancel->setID("cancel-button"_spr);
 	buttonContainer->addChild(cancel);
-	CCMenuItemSpriteExtra* create = CCMenuItemSpriteExtra::create(ButtonSprite::create("Create"), this, menu_selector(StopFuckingAskingForThisTypeOfMod::onCreate));
+	CCMenuItemSpriteExtra* create = CCMenuItemSpriteExtra::create(ButtonSprite::create("Create"), this, menu_selector(StopAskingForThisTypeOfMod::onCreate));
 	create->setID("create-button"_spr);
 	create->setTag(12292025);
 	buttonContainer->addChild(create);
@@ -161,7 +161,7 @@ bool StopFuckingAskingForThisTypeOfMod::init() {
 	warning->limitLabelWidth(400.f, 1.f, .0001f);
 	m_mainLayer->addChildAtPosition(warning, Anchor::Bottom, {0, 48.5f});
 
-	this->setID("StopFuckingAskingForThisTypeOfMod"_spr);
+	this->setID("StopAskingForThisTypeOfMod"_spr);
 	this->m_mainLayer->setID("main-layer"_spr);
 	this->m_buttonMenu->setID("button-menu"_spr);
 	this->m_closeBtn->setID("close-button"_spr);

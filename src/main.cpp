@@ -1,6 +1,6 @@
 #include <Geode/modify/GameStatsManager.hpp>
 #include <Geode/modify/RewardsPage.hpp>
-#include "StopFuckingAskingForThisTypeOfMod.hpp"
+#include "StopAskingForThisTypeOfMod.hpp"
 
 using namespace geode::prelude;
 
@@ -8,11 +8,11 @@ class $modify(MyRewardsPage, RewardsPage) {
 	bool init() {
 		if (!RewardsPage::init()) return false;
 		if (!m_buttonMenu) return true;
-		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
+		if (!Mod::get()->getSettingValue<bool>("enabled") || !Mod::get()->getSettingValue<bool>("generateFakeChests")) return true;
 
 		CCSprite* edit = CCSprite::createWithSpriteFrameName("GJ_editModeBtn_001.png");
 		edit->setScale(.8f);
-		CCMenuItemSpriteExtra* button = CCMenuItemSpriteExtra::create(edit, this, menu_selector(MyRewardsPage::onPeopleReallyNeedToStopBeggingForThisFuckingShitJustPlayTheFuckingGameNormallyJesusFuckingChrist));
+		CCMenuItemSpriteExtra* button = CCMenuItemSpriteExtra::create(edit, this, menu_selector(MyRewardsPage::onPeopleReallyNeedToStopBeggingForThisTypeOfMod));
 		button->setID("people-really-need-to-stop-begging-for-this-type-of-mod-jfc-just-play-the-f-ing-game-normally-g-d-d-m"_spr);
 		button->setTag(12292025);
 		button->setPosition({-147.f, -87.f});
@@ -23,9 +23,9 @@ class $modify(MyRewardsPage, RewardsPage) {
 
 		return true;
 	}
-	void onPeopleReallyNeedToStopBeggingForThisFuckingShitJustPlayTheFuckingGameNormallyJesusFuckingChrist(CCObject* sender) {
+	void onPeopleReallyNeedToStopBeggingForThisTypeOfMod(CCObject* sender) {
 		if (!sender || sender->getTag() != 12292025) return;
-		StopFuckingAskingForThisTypeOfMod::create()->show();
+		StopAskingForThisTypeOfMod::create()->show();
 	}
 };
 

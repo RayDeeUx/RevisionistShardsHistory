@@ -141,13 +141,13 @@ constexpr std::array<SpecialRewardItem, 7> columnTwoRewards = {
 	SpecialRewardItem::SoulShard
 };
 
-class StopFuckingAskingForThisTypeOfMod final : public geode::Popup {
+class StopAskingForThisTypeOfMod final : public geode::Popup {
 protected:
 	std::unordered_map<SpecialRewardItem, geode::TextInput*> m_enumToInputNode {};
 	static CCNode* createColumn();
 	CCNode* createRow(SpecialRewardItem type);
 public:
-	static StopFuckingAskingForThisTypeOfMod* create();
+	static StopAskingForThisTypeOfMod* create();
 	bool init() override;
 	void onCreate(CCObject*);
 };

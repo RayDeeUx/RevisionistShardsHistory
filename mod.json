@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.revisionistshardshistory",
 	"name": "RevisionistRewardsHistory",
-	"version": "v0.0.1-alpha.3",
+	"version": "v1.0.0",
 	"developers": ["RayDeeUx", "TheSillyDoggo"],
 	"description": "Because some people are too stubborn to use icon unlock hacks.",
 	"repository": "https://github.com/RayDeeUx/RevisionistShardsHistory",
@@ -16,6 +16,11 @@
 		"enabled": {
 			"name": "Enabled",
 			"description": "Toggles the mod.",
+			"type": "bool",
+			"default": true
+		},
+		"generateFakeChests": {
+			"name": "Create Fake Chests",
 			"type": "bool",
 			"default": true
 		},
@@ -38,6 +43,7 @@
 			"default": false
 		}
 	},
+	"tags": [ "joke", "cheat" ],
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
 		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"
