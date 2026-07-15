@@ -14,10 +14,17 @@ class $modify(MyRewardUnlockLayer, RewardUnlockLayer) {
 		if (!crl) return;
 
 		for (CCNode* childNode : CCArrayExt<CCNode*>(crl->getChildren())) {
-			if (!typeinfo_cast<CCParticleSystemQuad*>(childNode)) continue;
-			static_cast<CCParticleSystemQuad*>(childNode)->stopSystem();
-			childNode->setVisible(false);
-			childNode->setScale(0.f);
+			CCParticleSystemQuad* ccpsq = typeinfo_cast<CCParticleSystemQuad*>(childNode);
+			CCSpriteBatchNode* ccsbn = typeinfo_cast<CCSpriteBatchNode*>(childNode);
+			if (ccpsq || ccsbn) {
+				childNode->setVisible(false);
+				childNode->setScale(0.f);
+			}
+			if (ccpsq) ccpsq->stopSystem();
+			else if (ccsbn) {
+				ccsbn->stopAllActions();
+				ccsbn->removeAllChildrenWithCleanup();
+			}
 		}
 	}
 };
