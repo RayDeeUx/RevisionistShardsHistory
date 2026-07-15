@@ -16,11 +16,12 @@ class $modify(MyRewardUnlockLayer, RewardUnlockLayer) {
 		for (CCNode* childNode : CCArrayExt<CCNode*>(crl->getChildren())) {
 			CCParticleSystemQuad* ccpsq = typeinfo_cast<CCParticleSystemQuad*>(childNode);
 			CCSpriteBatchNode* ccsbn = typeinfo_cast<CCSpriteBatchNode*>(childNode);
-			if (ccpsq || ccsbn) {
-				childNode->setVisible(false);
-				childNode->stopAllActions();
-				childNode->setScale(0.f);
-			}
+			if (!ccpsq && !ccsbn) continue;
+
+			childNode->setVisible(false);
+			childNode->stopAllActions();
+			childNode->setScale(0.f);
+
 			if (ccpsq) ccpsq->stopSystem();
 			else if (ccsbn) ccsbn->removeAllChildrenWithCleanup(true);
 		}
