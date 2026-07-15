@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.4",
+	"geode": "5.8.2",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.revisionistshardshistory",
 	"name": "RevisionistRewardsHistory",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developers": ["RayDeeUx", "TheSillyDoggo"],
 	"description": "Because some people are too stubborn to use icon unlock hacks.",
 	"repository": "https://github.com/RayDeeUx/RevisionistShardsHistory",
