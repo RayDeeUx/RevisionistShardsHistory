@@ -14,16 +14,17 @@ class $modify(MyRewardUnlockLayer, RewardUnlockLayer) {
 		if (!crl) return;
 
 		for (CCNode* childNode : CCArrayExt<CCNode*>(crl->getChildren())) {
-			CCParticleSystemQuad* ccpsq = typeinfo_cast<CCParticleSystemQuad*>(childNode);
-			CCSpriteBatchNode* ccsbn = typeinfo_cast<CCSpriteBatchNode*>(childNode);
+			const std::string& objectNameString = geode::cocos::getObjectName(childNode);
+			const bool ccpsq = objectNameString == "CCParticleSystemQuad";
+			const bool ccsbn = objectNameString == "CCSpriteBatchNode";
 			if (!ccpsq && !ccsbn) continue;
 
 			childNode->setVisible(false);
 			childNode->stopAllActions();
 			childNode->setScale(0.f);
 
-			if (ccpsq) ccpsq->stopSystem();
-			else if (ccsbn) ccsbn->removeAllChildrenWithCleanup(true);
+			if (ccpsq) static_cast<CCParticleSystemQuad*>(childNode)->stopSystem();
+			else if (ccsbn) static_cast<CCSpriteBatchNode*>(childNode)->removeAllChildrenWithCleanup(true);
 		}
 	}
 };
