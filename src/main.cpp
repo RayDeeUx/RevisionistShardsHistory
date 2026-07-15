@@ -15,8 +15,8 @@ class $modify(MyRewardUnlockLayer, RewardUnlockLayer) {
 
 		for (CCNode* childNode : CCArrayExt<CCNode*>(crl->getChildren())) {
 			const std::string_view objectNameString = geode::cocos::getObjectName(childNode);
-			const bool ccpsq = objectNameString == "CCParticleSystemQuad";
-			const bool ccsbn = objectNameString == "CCSpriteBatchNode";
+			const bool ccpsq = objectNameString == "cocos2d::CCParticleSystemQuad";
+			const bool ccsbn = objectNameString == "cocos2d::CCSpriteBatchNode";
 			if (!ccpsq && !ccsbn) continue;
 
 			childNode->setVisible(false);
