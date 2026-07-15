@@ -85,6 +85,8 @@ void StopAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 
 	if (tempArray->count() < 1) {
 		MDPopup* temp = MDPopup::create("If you're going to cheese your stats, do it now!", "# <c-ff0000>***__I don't have all day!__***</c>", "I Understand");
+		temp->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
+		temp->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
 		temp->m_noElasticity = true;
 		return temp->show();
 	}
@@ -104,6 +106,9 @@ void StopAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	StopAskingForThisTypeOfMod::onClose(nullptr);
 
 	RewardUnlockLayer* rul = RewardUnlockLayer::create(static_cast<int>(GJRewardType::Large), nullptr);
+	rul->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
+	rul->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
+	rul->setUserFlag("hide-currencyrewardlayer"_spr, true);
 	rul->m_noElasticity = true;
 	rul->show();
 	rul->showCollectReward(reward);
@@ -115,6 +120,8 @@ bool StopAskingForThisTypeOfMod::init() {
 	if (!geode::Popup::init(420.f, 300.f, "GJ_square02.png")) return false;
 
 	this->setUserObject("user95401.scrollbar_everywhere/scrollbar", CCBool::create(true)); // fuck off, user95401.
+	this->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
+	this->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
 	this->m_noElasticity = true;
 	this->setTitle("Generate Falsified Chest Contents");
 	this->m_title->setID("cheaters-get-banned-popup-title"_spr);

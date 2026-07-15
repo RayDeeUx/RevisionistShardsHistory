@@ -1,8 +1,26 @@
+#include <Geode/modify/RewardUnlockLayer.hpp>
 #include <Geode/modify/GameStatsManager.hpp>
 #include <Geode/modify/RewardsPage.hpp>
 #include "StopAskingForThisTypeOfMod.hpp"
 
 using namespace geode::prelude;
+
+class $modify(MyRewardUnlockLayer, RewardUnlockLayer) {
+	void playRewardEffect() {
+		RewardUnlockLayer::playRewardEffect();
+		if (!this->getUserFlag("hide-currencyrewardlayer"_spr)) return;
+
+		CurrencyRewardLayer* crl = this->getChildByType<CurrencyRewardLayer>(-1);
+		if (!crl) return;
+
+		for (CCNode* childNode : CCArrayExt<CCNode*>(crl->getChildren())) {
+			if (!typeinfo_cast<CCParticleSystemQuad*>(childNode)) continue;
+			static_cast<CCParticleSystemQuad*>(childNode)->stopSystem();
+			childNode->setVisible(false);
+			childNode->setScale(0.f);
+		}
+	}
+};
 
 class $modify(MyRewardsPage, RewardsPage) {
 	bool init() {
