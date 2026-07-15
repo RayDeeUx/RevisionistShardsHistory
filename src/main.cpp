@@ -18,13 +18,11 @@ class $modify(MyRewardUnlockLayer, RewardUnlockLayer) {
 			CCSpriteBatchNode* ccsbn = typeinfo_cast<CCSpriteBatchNode*>(childNode);
 			if (ccpsq || ccsbn) {
 				childNode->setVisible(false);
+				childNode->stopAllActions();
 				childNode->setScale(0.f);
 			}
 			if (ccpsq) ccpsq->stopSystem();
-			else if (ccsbn) {
-				ccsbn->stopAllActions();
-				ccsbn->removeAllChildrenWithCleanup();
-			}
+			else if (ccsbn) ccsbn->removeAllChildrenWithCleanup(true);
 		}
 	}
 };
