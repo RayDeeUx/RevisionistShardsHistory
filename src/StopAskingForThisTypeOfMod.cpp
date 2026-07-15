@@ -108,7 +108,7 @@ void StopAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 	RewardUnlockLayer* rul = RewardUnlockLayer::create(static_cast<int>(GJRewardType::Large), nullptr);
 	rul->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
 	rul->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
-	rul->setUserFlag("hide-currencyrewardlayer"_spr, true);
+	rul->setUserFlag("hide-currencyrewardlayer"_spr, Mod::get()->getSettingValue<bool>("disableRewardsAnimations"));
 	rul->m_noElasticity = true;
 	rul->show();
 	rul->showCollectReward(reward);

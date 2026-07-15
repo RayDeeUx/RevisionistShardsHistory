@@ -15,12 +15,17 @@
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
-			"description": "Toggles the mod.",
 			"type": "bool",
 			"default": true
 		},
 		"generateFakeChests": {
 			"name": "Create Fake Chests",
+			"type": "bool",
+			"default": true
+		},
+		"disableRewardsAnimations": {
+			"name": "Disable Rewards Animations in Fake Chests",
+			"description": "This doesn't *fully* disable the animation, but it *should* make things easier for people trying to give themselves two billion of every reward possible.",
 			"type": "bool",
 			"default": true
 		},
