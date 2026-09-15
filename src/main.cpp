@@ -37,6 +37,8 @@ class $modify(MyRewardsPage, RewardsPage) {
 
 		CCSprite* edit = CCSprite::createWithSpriteFrameName("GJ_editModeBtn_001.png");
 		edit->setScale(.8f);
+		if (GJBaseGameLayer::get()) edit->setOpacity(128);
+
 		CCMenuItemSpriteExtra* button = CCMenuItemSpriteExtra::create(edit, this, menu_selector(MyRewardsPage::onPeopleReallyNeedToStopBeggingForThisTypeOfMod));
 		button->setID("people-really-need-to-stop-begging-for-this-type-of-mod-jfc-just-play-the-f-ing-game-normally-g-d-d-m"_spr);
 		button->setTag(12292025);
@@ -50,6 +52,9 @@ class $modify(MyRewardsPage, RewardsPage) {
 	}
 	void onPeopleReallyNeedToStopBeggingForThisTypeOfMod(CCObject* sender) {
 		if (!sender || sender->getTag() != 12292025) return;
+		if (GJBaseGamelayer::get()) {
+			return FLAlertLayer::create("RevisionistRewardsHistory", "This menu is not available when inside a level.", "I Understand")->show();
+		}
 		StopAskingForThisTypeOfMod::create()->show();
 	}
 };
