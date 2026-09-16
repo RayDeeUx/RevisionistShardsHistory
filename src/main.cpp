@@ -52,7 +52,7 @@ class $modify(MyRewardsPage, RewardsPage) {
 	}
 	void onPeopleReallyNeedToStopBeggingForThisTypeOfMod(CCObject* sender) {
 		if (!sender || sender->getTag() != 12292025) return;
-		if (GJBaseGamelayer::get()) {
+		if (GJBaseGameLayer::get()) {
 			return FLAlertLayer::create("RevisionistRewardsHistory", "This menu is not available when inside a level.", "I Understand")->show();
 		}
 		StopAskingForThisTypeOfMod::create()->show();
