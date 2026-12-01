@@ -64,7 +64,7 @@ void StopAskingForThisTypeOfMod::onCreate(CCObject* sender) {
 		geode::TextInput* inputNode = entry.second;
 		if (!inputNode || static_cast<int>(rewardItemType) == 9) continue;
 
-		inputNode->defocus();
+		inputNode->unfocus();
 		int rewardAmount = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
 		inputNode->setString("");
 
